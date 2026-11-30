@@ -9,7 +9,7 @@
 
 ### 1. 下载
 
-可以去 [[GitHub 发布页](https://github.com/ViscousPot/GitSync/releases/latest)](https://github.com/ViscousPot/GitSync/releases/latest)或者在 Google Play 应用市场中搜索 [`[Git Sync](https://gitsync.viscouspotenti.al/)`](https://gitsync.viscouspotenti.al/)，安装到手机上。
+可以去 [GitHub 发布页](https://github.com/ViscousPot/GitSync/releases/latest)或者在 Google Play 应用市场中搜索 [`Git Sync`](https://gitsync.viscouspotenti.al/)，安装到手机上。
 
 ### 2. 快速设置
 
