@@ -54,7 +54,7 @@
 
 ## 三、手机端 Obsidian 禁用 Git 插件
 
-<img src="https://assets.pianone.dpdns.org/file/pic/blog/CtcSp8J6.webp" alt="Git插件本设备禁用.webp" title="Git插件本设备禁用" width=100 />
+<img src="https://assets.pianone.dpdns.org/file/pic/blog/PGXCdx0d.webp" alt="Obsidian左滑侧边栏.webp" title="Obsidian左滑侧边栏" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/dmFBeSJz.webp" alt="Git插件设置.webp" title="Git插件设置" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/CtcSp8J6.webp" alt="Git插件本设备禁用.webp" title="Git插件本设备禁用" width=100 />
 
 当 clone 完毕仓库之后，`Git Sync` 会检测到我们使用了 Obsidian Git 插件（即之前在 PC 端下载的 Obsidian Git 同步插件）。由于在手机上我们使用 `Git Sync`，二者同时使用可能会有冲突，详见下方 Git Sync 官方文档链接。
 
