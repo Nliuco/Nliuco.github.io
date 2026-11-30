@@ -110,15 +110,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h3>4. Clone 仓库</h3>
 <ol>
 <li>将自己 Gitee 仓库的 clone 地址复制到 <code class="notranslate">Git Sync</code> 的输入栏，点击 <code class="notranslate">克隆</code> 按钮。</li>
-<li>此时会提供 <code class="notranslate">直接克隆</code> 或 <code class="notranslate">嵌套克隆</code> 两种方式（具体请查看其弹窗描述），选择其一并指定一个本地 clone 位置即可。</li>
+<li>此时会提供 <code class="notranslate">直接克隆</code> 或 <code class="notranslate">嵌套克隆</code> 两种方式（具体请查看其弹窗描述），选择其一并指定一个本地位置 clone 即可。</li>
 </ol>
 <h2>二、配置仓库级提交作者信息</h2>
-<p>仓库 clone 完成后，还需要为当前仓库配置提交作者信息，否则 Git Sync 可能无法向远程推送，拉取也可能受影响。</p>
+<p>仓库 clone 完成后，还需要为当前仓库配置提交作者信息，否则 Git Sync 无法向远程推送，拉取也受影响。</p>
 <ol>
 <li>打开仓库页面，在屏幕中间找到「当前分支 master」下方的「上传更改」按钮。</li>
 <li>点击「上传更改」按钮右侧的齿轮按钮，设置当前项目的作者名称和作者邮箱。</li>
-<li><strong>作者名称</strong>填写 Gitee 上的用户昵称（不是手机号）；<strong>作者邮箱</strong>使用 Gitee 上开启并复制的 noreply 邮箱。</li>
-<li>输入后按回车可能会显示错误，设置后也可能需要重新生效。</li>
+<li><strong>作者名称</strong>填写 Gitee 上的用户昵称（不是手机号）；<strong>作者邮箱</strong>建议使用 Gitee 上开启并复制的 <a href="https://gitee.com/profile/emails" rel="nofollow">noreply 邮箱</a>。</li>
+<li>输入后可能依然会显示拉去/提交错误，可能需要重启生效。</li>
 </ol>
 <div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-alert mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p><p>不要在 Git Sync 首屏顶部齿轮打开的全局默认配置中填写默认作者名称和默认作者邮箱。这里的全局配置不能代替当前仓库的项目级配置。即使设置了全局默认值，如果项目级作者信息没有配置，推送时日志仍可能提示缺少提交作者名称或邮箱。</p>
 </div>
