@@ -10,7 +10,7 @@
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="> [!TIPS]
+<meta name="description" content="> [!NOTE]
 > 上个月配置了一下个人图床, 参考了 [程序员哈利的博客](https://hali.life/?p=59) 和 [Telegraph-Image](https://github.com/cf-pages/Telegraph-Image) 项目. 第一次有了自己的图床, 记录博客或者备份文件确实方便了不少, 不过老话说得好: 没吃饱只有一个烦恼, 吃饱后就会有无数个烦恼.
 >
 > 使用过程中还是有不少让我头疼的地方, 这里稍微记录一下. 此外, 我也找到了新的无服务部署图床项目, 功能更强大、配置也同样简单, 这个留到下一篇博客再详细聊.
@@ -80,7 +80,7 @@
 
 新的发现：[CloudFlare-ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed)，下一篇博客再专门聊聊它的体验和部署。">
 <meta property="og:title" content="Telegraph-Image 使用回顾：那些让我头疼的痛点">
-<meta property="og:description" content="> [!TIPS]
+<meta property="og:description" content="> [!NOTE]
 > 上个月配置了一下个人图床, 参考了 [程序员哈利的博客](https://hali.life/?p=59) 和 [Telegraph-Image](https://github.com/cf-pages/Telegraph-Image) 项目. 第一次有了自己的图床, 记录博客或者备份文件确实方便了不少, 不过老话说得好: 没吃饱只有一个烦恼, 吃饱后就会有无数个烦恼.
 >
 > 使用过程中还是有不少让我头疼的地方, 这里稍微记录一下. 此外, 我也找到了新的无服务部署图床项目, 功能更强大、配置也同样简单, 这个留到下一篇博客再详细聊.
@@ -179,7 +179,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 }
 
 </style>
-
+<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style>
 
 
 
@@ -209,11 +209,9 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><blockquote>
-<p>[!TIPS]<br>
-上个月配置了一下个人图床, 参考了 <a href="https://hali.life/?p=59" rel="nofollow">程序员哈利的博客</a> 和 <a href="https://github.com/cf-pages/Telegraph-Image">Telegraph-Image</a> 项目. 第一次有了自己的图床, 记录博客或者备份文件确实方便了不少, 不过老话说得好: 没吃饱只有一个烦恼, 吃饱后就会有无数个烦恼.</p>
+<div class="markdown-body" id="postBody"><div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>上个月配置了一下个人图床, 参考了 <a href="https://hali.life/?p=59" rel="nofollow">程序员哈利的博客</a> 和 <a href="https://github.com/cf-pages/Telegraph-Image">Telegraph-Image</a> 项目. 第一次有了自己的图床, 记录博客或者备份文件确实方便了不少, 不过老话说得好: 没吃饱只有一个烦恼, 吃饱后就会有无数个烦恼.</p>
 <p>使用过程中还是有不少让我头疼的地方, 这里稍微记录一下. 此外, 我也找到了新的无服务部署图床项目, 功能更强大、配置也同样简单, 这个留到下一篇博客再详细聊.</p>
-</blockquote>
+</div>
 <p>下面我按照「剧痛 → 轻伤」的顺序说说这个项目吧：</p>
 <h2>1. 自定义背景图与 Bing 壁纸冲突</h2>
 <p>刚开始部署的时候, 第一想法就是让自己的图床变得好看一点. 爱美之心人皆有之, 图床上传页面又是门面, 怎么着也得换个壁纸, 看着才能心情愉悦. 但之前的博客也提到了, 配置背景图这功能好像是有 bug: 自己配置自定义的背景图片会和项目里面的 Bing 每日壁纸打架, 配置完之后依旧显示的是 Bing 壁纸.</p>
