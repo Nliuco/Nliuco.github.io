@@ -9,7 +9,7 @@
 
 ### 1. 下载
 
-可以去 [GitHub 发布页](https://github.com/ViscousPot/GitSync/releases/latest)或者在 Google Play 应用市场中搜索 [`Git Sync`](https://gitsync.viscouspotenti.al/)，安装到手机上。
+可以去 [GitHub 发布页](https://github.com/ViscousPot/GitSync/releases/latest) 或者在 Google Play 应用市场中搜索 [`Git Sync`](https://gitsync.viscouspotenti.al/)，安装到手机上。
 
 ### 2. 快速设置
 
@@ -25,7 +25,7 @@
 
 选择后，提示需要输入 `用户` 和 `令牌`：
 
-- **`用户`**：如果 Gitee 账号在 [`设置` > `个人资料`](https://gitee.com/profile) 里面曾经设置过用户名称，一定要区分这里输入的用户字段是**手机号**而非用户名称，否则无论如何也不能认证成功。
+- **`用户`**：如果 Gitee 账号在 [`设置 > 个人资料`](https://gitee.com/profile) 里面曾经设置过用户名称，一定要区分这里输入的用户字段是**手机号**而非用户名称，否则无论如何也不能认证成功。
 - **`令牌`**：需要到 [设置私人令牌页面](https://gitee.com/profile/personal_access_tokens) 生成一个新令牌，保证令牌拥有合法访问仓库并拉取/推送代码的权限即可；当然，也可以另外设置一个有效期以增强安全性。
 
 输入完成后会出现登录按钮，点击登录按钮会跳转到克隆远程仓库页面。
@@ -40,7 +40,7 @@
 
 ## 二、配置仓库级提交作者信息
 
-<img src="https://assets.pianone.dpdns.org/file/pic/blog/E5r23PIe.webp" alt="未配置作者信息的报错.webp" title="未配置作者信息的报错" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/dlLrECNw.webp" alt="全局作者信息.webp" title="全局作者信息" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/HJDrRTAm.webp" alt="项目作者信息.webp" title="项目作者信息" width=100 />
+<img src="https://assets.pianone.dpdns.org/file/pic/blog/E5r23PIe.webp" alt="未配置作者信息的报错.webp" title="未配置作者信息的报错" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/tn4RNg9K.webp" alt="GitSync首页.webp" title="GitSync首页" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/HJDrRTAm.webp" alt="项目作者信息.webp" title="项目作者信息" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/dlLrECNw.webp" alt="全局作者信息.webp" title="全局作者信息" width=100 />
 
 仓库 clone 完成后，还需要为当前仓库配置提交作者信息，否则 Git Sync 无法向远程推送，拉取也受影响。
 
