@@ -174,8 +174,8 @@ git clone git@gitee.com:你的用户名/obsidian-notes.git
 
 ### 配置Commit 用户名/邮箱
 ```bash
-	git config --global user.name '用户名'
-	git config --global user.email 'Gitee账号注册用的邮箱'
+git config --global user.name '用户名'
+git config --global user.email 'Gitee账号注册用的邮箱'
 ```
 
 > [!TIP]
