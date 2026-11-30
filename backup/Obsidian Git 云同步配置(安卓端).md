@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://assets.pianone.dpdns.org/file/pic/blog/ptzZeMbB.svg" alt="obsidian-logo-text-white-purple.svg" width="50%">
+  <img src="https://assets.pianone.dpdns.org/file/pic/blog/ptzZeMbB.svg" alt="obsidian-logo-text-white-purple.svg" title="Obsidian图片" width="50%">
 </p>
 
 > [!NOTE]
@@ -19,7 +19,7 @@
 
 ### 3. 身份验证
 
-<img src="https://assets.pianone.dpdns.org/file/pic/blog/4qv9p8Qz.webp" alt="认证方式选择.webp" width="100" />    <img src="https://assets.pianone.dpdns.org/file/pic/blog/EF7HMtOU.webp" alt="用户及令牌填写页面.webp" width="100" />
+<img src="https://assets.pianone.dpdns.org/file/pic/blog/4qv9p8Qz.webp" alt="认证方式选择.webp" title="认证方式选择" width="100" />    <img src="https://assets.pianone.dpdns.org/file/pic/blog/EF7HMtOU.webp" alt="用户及令牌填写页面.webp" title="用户及令牌填写页面" width="100" />
 
 默认可以直接使用 `GitHub` 的 `OAuth 提供商`进行身份验证。不过由于 PC 端是在 `Gitee` 上进行的仓库创建和初始化，而 `Git Sync` 并没有直接提供 `Gitee` 的 `OAuth 提供商`，所以我们选择 `GIT 协议` 进行认证，本文选择使用 `GIT 协议` 下的 `HTTPS` 协议进行身份验证。
 
@@ -40,7 +40,7 @@
 
 ## 二、配置仓库级提交作者信息
 
-<img src="https://assets.pianone.dpdns.org/file/pic/blog/E5r23PIe.webp" alt="未配置作者信息的报错.webp" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/dlLrECNw.webp" alt="全局作者信息.webp" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/HJDrRTAm.webp" alt="项目作者信息.webp" width=100 />
+<img src="https://assets.pianone.dpdns.org/file/pic/blog/E5r23PIe.webp" alt="未配置作者信息的报错.webp" title="未配置作者信息的报错" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/dlLrECNw.webp" alt="全局作者信息.webp" title="全局作者信息" width=100 />   <img src="https://assets.pianone.dpdns.org/file/pic/blog/HJDrRTAm.webp" alt="项目作者信息.webp" title="项目作者信息" width=100 />
 
 仓库 clone 完成后，还需要为当前仓库配置提交作者信息，否则 Git Sync 无法向远程推送，拉取也受影响。
 
@@ -54,7 +54,7 @@
 
 ## 三、手机端 Obsidian 禁用 Git 插件
 
-<img src="https://assets.pianone.dpdns.org/file/pic/blog/CtcSp8J6.webp" alt="Git插件本设备禁用.webp" width=100 />
+<img src="https://assets.pianone.dpdns.org/file/pic/blog/CtcSp8J6.webp" alt="Git插件本设备禁用.webp" title="Git插件本设备禁用" width=100 />
 
 当 clone 完毕仓库之后，`Git Sync` 会检测到我们使用了 Obsidian Git 插件（即之前在 PC 端下载的 Obsidian Git 同步插件）。由于在手机上我们使用 `Git Sync`，二者同时使用可能会有冲突，详见下方 Git Sync 官方文档链接。
 
@@ -65,7 +65,7 @@
 
 ## 四、启用自动同步
 
-<img src="https://assets.pianone.dpdns.org/file/pic/blog/ctfyWw7e.webp" alt="同步方式配置.webp" width=100 />
+<img src="https://assets.pianone.dpdns.org/file/pic/blog/ctfyWw7e.webp" alt="同步方式配置.webp" title="同步方式配置" width=100 />
 
 `Git Sync` 提供了很多种自动同步的方式，这里我推荐两种：
 
@@ -76,4 +76,3 @@
 > 这里需要给 `Git Sync` 启用手机系统的**无障碍功能**，才能保证自动同步功能的正常使用。
 
 到此为止，App 端就可以正常获取最新的笔记内容，在 App 端的变更也可以自动提交到远程分支了~
-
