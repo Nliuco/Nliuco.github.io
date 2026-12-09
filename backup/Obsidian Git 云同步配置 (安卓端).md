@@ -3,7 +3,7 @@
 </p>
 
 > [!NOTE]
-> 对于安卓端的操作，建议提前配置好 PC 端（参考：[Obsidian Git 云同步配置（PC 端）](https://blog.pianone.dpdns.org/post/Obsidian%20Git%20-yun-tong-bu-pei-zhi-%28PC%20-duan-%29.html)），这样会省去仓库初始化、Obsidian 插件下载与配置等一系列操作，便于安卓端快速集成使用。下文操作都基于 PC 端已配置好的前提，记录了如何在安卓端进行同步工作的教程。
+> 对于安卓端的操作，建议提前配置好 PC 端（参考：[Obsidian Git 云同步配置（PC 端）](https://blog.pianone.dpdns.org/post/Obsidian%20Git%20-yun-tong-bu-pei-zhi-%20%28PC-duan-%29.html)），这样会省去仓库初始化、Obsidian 插件下载与配置等一系列操作，便于安卓端快速集成使用。下文操作都基于 PC 端已配置好的前提，记录了如何在安卓端进行同步工作的教程。
 
 ## 一、安装与拉取仓库
 
