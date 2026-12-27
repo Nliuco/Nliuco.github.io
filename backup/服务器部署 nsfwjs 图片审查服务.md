@@ -11,15 +11,9 @@ cf-bed 跑在 Cloudflare 上，是外部程序，没法直接访问 VPS 的 `127
 
 常见做法有反向代理和 Cloudflare Tunnel 两种。反向代理是在 VPS 上运行 Caddy/Nginx，监听公网 443 再转发到本机 5000，需要开放 80/443 并处理证书；Tunnel 则是 VPS 主动连上 Cloudflare，公网请求先到 Cloudflare，再通过这条隧道送到 VPS，不需要开放公网端口，也不用自己管证书。最后选了 Cloudflare Tunnel：
 
-```mermaid
-flowchart LR
-    A["cf-bed 上传图片"] --> B["https://nsfw.example.com"]
-    B --> C["Cloudflare"]
-    C -->|Tunnel| D["cloudflared"]
-    D --> E["http://127.0.0.1:5000"]
-    E --> F["nsfw-api 容器"]
-    F -->|返回 score| A
-```
+<p align="center">
+  <img src="https://assets.pianone.dpdns.org/file/pic/blog/j16AmVWI.webp" alt="obsidian-logo-text-white-purple.svg" width="100%">
+</p>
 
 ## 2. 安装 Docker
 
