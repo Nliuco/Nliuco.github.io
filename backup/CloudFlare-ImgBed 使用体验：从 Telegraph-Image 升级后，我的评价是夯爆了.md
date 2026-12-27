@@ -1,6 +1,6 @@
 
 > [!NOTE]
-> 之前记录过 Telegraph-Image 这个项目，详见 [基于Telegraph-Image的个人图床搭建流程](https://blog.pianone.dpdns.org/post/ji-yu-Telegraph-Image-de-ge-ren-tu-chuang-da-jian-liu-cheng.html) 和 [Telegraph-Image 使用回顾：那些让我头疼的痛点](https://blog.pianone.dpdns.org/post/Telegraph-Image%20-shi-yong-hui-gu-%EF%BC%9A-na-xie-rang-wo-tou-teng-de-tong-dian.html)。折腾过程中发现了这个新的 CloudFlare-ImgBed 图床，我的评价可以说是夯爆了，今天就来聊聊这个项目。
+> 之前记录过 Telegraph-Image 这个项目，详见 [基于Telegraph-Image的个人图床搭建流程](https://blog.pianone.dpdns.org/post/ji-yu-Telegraph-Image-de-ge-ren-tu-chuang-da-jian-liu-cheng.html) 和 [Telegraph-Image 使用回顾：那些让我头疼的痛点](https://blog.pianone.dpdns.org/post/Telegraph-Image%20-shi-yong-hui-gu-%EF%BC%9A-na-xie-rang-wo-tou-teng-de-tong-dian.html)。折腾过程中发现了这个新的 CloudFlare-ImgBed 图床，我的评价可以说是夯爆了，今天就来聊聊这个项目。~~(拖了一个月多终于写完了)~~
 
 ## 一、项目简介
 
