@@ -85,44 +85,44 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <ul>
 <li>仓库地址：<a href="https://github.com/MarSeventh/CloudFlare-ImgBed">CloudFlare-ImgBed</a></li>
 <li>官方网站：<a href="https://cfbed.sanyue.de/" rel="nofollow">cfbed.sanyue.de</a></li>
-<li>部署教程：官方的<a href="https://cfbed.sanyue.de/deployment/pages.html" rel="nofollow">部署教程</a> 已经很详细了，这里就不重复赘述，下文主要聊聊这两个图床在具体使用上的差异。</li>
+<li>部署教程：官方的 <a href="https://cfbed.sanyue.de/deployment/pages.html" rel="nofollow">部署教程</a> 已经很详细了，这里就不重复赘述，下文主要聊聊这两个图床在具体使用上的差异。</li>
 </ul>
-<h2>二、tg-img 与 cfbed 对比</h2>
+<h2>二、Telegraph-Image 与 CloudFlare-ImgBed 对比</h2>
 <h3>1. 部署方面</h3>
 <ul>
 <li>前置条件和 Telegraph-Image 一样，依然需要 GitHub 账户、Cloudflare 账户和 Telegram 账号。</li>
-<li>CloudFlare-ImgBed 不需要在 Cloudflare 中配置一大堆变量和密钥，不过需要添加一些构建配置，但值很少，只有三四个；多数配置功能项都在自带的管理端后台进行操作，也包含上传渠道管理（本文还是只围绕 TG 渠道使用），具体后面再展开讲。二者都需要配置 Workers KV，毕竟是基于 CF 的能力嘛～</li>
+<li>CloudFlare-ImgBed 不需要在 Cloudflare 中配置一大堆变量和密钥，不过需要添加一些构建配置，但值很少，只有三四个；多数配置功能项都在自带的管理端后台进行操作，也包含上传渠道管理（本文还是只围绕 Telegram 渠道使用），具体后面再展开讲。二者都需要配置 Workers KV，毕竟是基于 Cloudflare 的能力嘛～</li>
 </ul>
 <h3>2. 功能配置</h3>
 <h4>美化方面</h4>
 <ul>
-<li>cfbed 内置了很多可调选项。之前在 Telegraph-Image 只是提供了上传客户端门面的壁纸变更（甚至还有点小 bug），cfbed 不仅可以设置网站图标、图床 logo，还能配置客户端/管理端的登录页、上传页、管理页的各种背景图，且支持多张图片的 JSON 数组格式，支持轮播。页脚传送门、logo 跳转也都是默认集成好的，可以在设置页直接修改默认配置值，非常方便。</li>
-<li>默认的客户端/服务端页面设计也十分现代化，标题、图床 logo 和上传窗口的鼠标交互动画都十分流畅；很多元素/卡片也用了高斯模糊或者毛玻璃样式，按钮图标/功能区也有不少圆角样式，看起来十分和谐统一。对比 tg-img，可以说是审美提升了几个世纪的水平吧哈哈哈。</li>
-<li>cfbed 默认提供了多语言（中英文切换）和日夜主题模式，还有一个系统配置面板的状态页面，可以查看当前被托管的文件总数、更新时间、系统版本，以及上传趋势/分布图。虽然日常可能用不到，但确实很好看 👍。</li>
+<li>CloudFlare-ImgBed 内置了很多可调选项。之前在 Telegraph-Image 只是提供了上传客户端门面的壁纸变更（甚至还有点小 bug），CloudFlare-ImgBed 不仅可以设置网站图标、图床 logo，还能配置客户端/管理端的登录页、上传页、管理页的各种背景图，且支持多张图片的 JSON 数组格式，支持轮播。页脚传送门、logo 跳转也都是默认集成好的，可以在设置页直接修改默认配置值，非常方便。</li>
+<li>默认的客户端/服务端页面设计也十分现代化，标题、图床 logo 和上传窗口的鼠标交互动画都十分流畅；很多元素/卡片也用了高斯模糊或者毛玻璃样式，按钮图标/功能区也有不少圆角样式，看起来十分和谐统一。对比 Telegraph-Image，可以说是审美提升了几个世纪的水平吧哈哈哈。</li>
+<li>CloudFlare-ImgBed 默认提供了多语言（中英文切换）和日夜主题模式，还有一个系统配置面板的状态页面，可以查看当前被托管的文件总数、更新时间、系统版本，以及上传趋势/分布图。虽然日常可能用不到，但确实很好看 👍。</li>
 </ul>
 <h4>交互方面</h4>
 <ul>
-<li>主要说说服务端管理的区别。对比之前的 tg-img，cfbed 正常很多：图片/文件/文件夹一页 15 个，加载速度也很快，支持全选批量管理，移动目录、下载、加白拉黑等操作都十分便捷。</li>
-<li>相对于 tg-img，cfbed 的管理端可以自行分配规划文件目录，还能把已存在的文件转移到特定目录下，简直不要太方便。不过需要注意的是，转移目录后文件的访问链接会同步变化，如果图床中已引用了该图片，可能会造成链接失效。</li>
-<li>cfbed 没有提供类似 tg-img 的收藏功能，但提供了更强大的标签 🏷️。管理端可以通过手动添加标签，或接入 AI 提供商，对在允许大小范围内的文件在上传时自动标记标签；之后管理端就可以通过搜索相关标签或排除标签来快速检索文件，而 tg-img 只能通过文件名检索。</li>
+<li>主要说说服务端管理的区别。对比之前的 Telegraph-Image，CloudFlare-ImgBed 正常很多：图片/文件/文件夹一页 15 个，加载速度也很快，支持全选批量管理，移动目录、下载、加白拉黑等操作都十分便捷。</li>
+<li>相对于 Telegraph-Image，CloudFlare-ImgBed 的管理端可以自行分配规划文件目录，还能把已存在的文件转移到特定目录下，简直不要太方便。不过需要注意的是，转移目录后文件的访问链接会同步变化，如果图床中已引用了该图片，可能会造成链接失效。</li>
+<li>CloudFlare-ImgBed 没有提供类似 Telegraph-Image 的收藏功能，但提供了更强大的标签 🏷️。管理端可以通过手动添加标签，或接入 AI 提供商，对在允许大小范围内的文件在上传时自动标记标签；之后管理端就可以通过搜索相关标签或排除标签来快速检索文件，而 Telegraph-Image 只能通过文件名检索。</li>
 </ul>
 <h4>上传体验</h4>
 <ul>
-<li><strong>多渠道上传</strong>：上传渠道可以配置多种，也可以单渠道配置多个，感觉还是蛮灵活的。不过我是白嫖党，只配置了一个免费的 TG 渠道。</li>
-<li><strong>默认命名方式</strong>：可以在后台配置上传文件的默认命名方式，共有 <strong>默认 / 仅前缀 / 仅原名 / 短链接</strong> 四种。默认好像就是前缀和原名用 <code class="notranslate">_</code> 拼接在一起，前缀应该是时间戳毫秒值。值得一提的是，不同于 tg-img，短链接情况下下载文件时，浏览器会把文件下载成原来的原始文件名称，这意味着文件后缀都是上传前正常的后缀，浏览器请求头里的 <code class="notranslate">content_type</code> 应该也是正常的，不会像 tg-img 那样还需要手动设置后缀名，而且请求头可能还是错的。</li>
+<li><strong>多渠道上传</strong>：上传渠道可以配置多种，也可以单渠道配置多个，感觉还是蛮灵活的。不过我是白嫖党，只配置了一个免费的 Telegram 渠道。</li>
+<li><strong>默认命名方式</strong>：可以在后台配置上传文件的默认命名方式，共有 <strong>默认 / 仅前缀 / 仅原名 / 短链接</strong> 四种。默认好像就是前缀和原名用 <code class="notranslate">_</code> 拼接在一起，前缀应该是时间戳毫秒值。值得一提的是，不同于 Telegraph-Image，短链接情况下下载文件时，浏览器会把文件下载成原来的原始文件名称，这意味着文件后缀都是上传前正常的后缀，浏览器请求头里的 <code class="notranslate">content_type</code> 应该也是正常的，不会像 Telegraph-Image 那样还需要手动设置后缀名，而且请求头可能还是错的。</li>
 <li><strong>WebP 转换与压缩</strong>：
 <ul>
 <li>可以设置默认开启转换 WebP 和开启压缩，不过默认是关闭的，也可以手动开启；上传前会在本地自动转换并压缩图片。</li>
 <li>这两个选项是单独设置的，也可以一起启用。真的会提高很多访问速度，尤其是在博客中使用图片的场景。</li>
 <li>上传页面也可以手动调整：比如不想把某些壁纸压缩成 WebP，就可以切换成原图上传。</li>
-<li>还可以根据实际情况调整压缩阈值和压缩图片大小期望值。我这里直接使用默认配置，访问速度就比 tg-img 快了不少。</li>
+<li>还可以根据实际情况调整压缩阈值和压缩图片大小期望值。我这里直接使用默认配置，访问速度就比 Telegraph-Image 快了不少。</li>
 </ul>
 </li>
 <li><strong>链接转存</strong>：上传的时候可以直接转存链接。比如我在 <a href="https://wallhaven.cc/" rel="nofollow">wallhaven.cc</a>（我非常喜欢的一个壁纸网站）看到了一个好看的壁纸，就不需要先下载到本地再上传到图床了，直接复制图片链接，在图床上传页右上角切换上传方式，再配合本地自动转 WebP + 本地压缩 + AI 自动打标签，体验不要太丝滑～</li>
 </ul>
 <h4>管理与安全</h4>
 <p><strong>IP 归属地查询</strong></p>
-<p>可以自定义 API 查询上传 IP 的归属地，这个当时折腾了一小会儿才配置好。一开始用的 <code class="notranslate">https://ipconfig.io/</code> 和 <code class="notranslate">http://ipwhois.io/</code> 都不行：看的是 CF 的文档，响应参数层级也认真对过了，但不是检测不到 IP，就是这两个 API 不支持显示中文。最后 ChatGPT 给出了 <code class="notranslate">https://www.i5p.com/api/ip</code> 这个 API，才能正常识别，最终配置如下：</p>
+<p>可以自定义 API 查询上传 IP 的归属地，这个当时折腾了一小会儿才配置好。一开始用的 <code class="notranslate">https://ipconfig.io/</code> 和 <code class="notranslate">http://ipwhois.io/</code> 都不行：看的是 Cloudflare 的文档，响应参数层级也认真对过了，但不是检测不到 IP，就是这两个 API 不支持显示中文。最后 ChatGPT 给出了 <code class="notranslate">https://www.i5p.com/api/ip</code> 这个 API，才能正常识别，最终配置如下：</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -162,7 +162,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </ul>
 <h4>开发者与扩展</h4>
 <ul>
-<li><strong>API 与随机图像 API</strong>：其实应该先说 API 的。CloudFlare-ImgBed 提供文件上传、读取、删除、列出、随机文件获取和 API Token 管理等接口，可以让我们做到类似于 OSS 上传一样的代码上传方式的使用体验，简直不要太利好开发者了！好像 API 也可以实现 TG 的分片上传，但还没亲自尝试过，不知道有没有坑～</li>
+<li><strong>API 与随机图像 API</strong>：其实应该先说 API 的。CloudFlare-ImgBed 提供文件上传、读取、删除、列出、随机文件获取和 API Token 管理等接口，可以让我们做到类似于 OSS 上传一样的代码上传方式的使用体验，简直不要太利好开发者了！好像 API 也可以实现 Telegram 的分片上传，但还没亲自尝试过，不知道有没有坑～</li>
 <li><strong>WebDAV</strong>：这个还不知道是啥，感觉好像能当网盘用，可以像本地文件那样把文件托管到图床上，后续研究一些再记录吧～</li>
 </ul>
 <h3>3. 近期新增功能</h3>
