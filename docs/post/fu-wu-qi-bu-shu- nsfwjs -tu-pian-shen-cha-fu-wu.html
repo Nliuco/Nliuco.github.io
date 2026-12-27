@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/56815403?v=4"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="> 之前把图床换成了 CloudFlare-ImgBed，部署在 Cloudflare Pages 上。">
+<meta property="og:title" content="服务器部署 nsfwjs 图片审查服务">
+<meta property="og:description" content="> 之前把图床换成了 CloudFlare-ImgBed，部署在 Cloudflare Pages 上。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://blog.pianone.dpdns.org/post/fu-wu-qi-bu-shu-%20nsfwjs%20-tu-pian-shen-cha-fu-wu.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/56815403?v=4">
+<title>服务器部署 nsfwjs 图片审查服务</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style>
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">服务器部署 nsfwjs 图片审查服务</h1>
+<div class="title-right">
+    <a href="http://blog.pianone.dpdns.org" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/Nliuco/Nliuco.github.io/issues/29" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><blockquote>
+<p>之前把图床换成了 CloudFlare-ImgBed，部署在 Cloudflare Pages 上。最近想给上传的图片加上内容审查，翻官方文档看到安全设置里支持 nsfwjs，但需要自己在服务器上跑一个审查 API。正好 RackNerd 的 VPS 重装后还没正式部署什么服务，就拿它来试试。</p>
+</blockquote>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>省流版：VPS 用 Docker 运行 <code class="notranslate">eugencepoi/nsfw_api</code>，只监听 <code class="notranslate">127.0.0.1:5000</code>，再通过 Cloudflare Tunnel 暴露成 <code class="notranslate">https://nsfw.example.com</code>。cf-bed 后台开启图像审查并填入这个地址后，普通图片标记 <code class="notranslate">everyone</code>，违规图片标记 <code class="notranslate">adult</code> 并默认禁止公开访问。</p>
+<p>文中的域名只是示例，实际部署时换成了自己的域名。</p>
+</div>
+<h2>1. 请求链路</h2>
+<p>cf-bed 跑在 Cloudflare 上，是外部程序，没法直接访问 VPS 的 <code class="notranslate">127.0.0.1:5000</code>。回环地址只有本机能访问，需要给它一个公网 HTTPS 入口。</p>
+<p>常见做法有反向代理和 Cloudflare Tunnel 两种。反向代理是在 VPS 上运行 Caddy/Nginx，监听公网 443 再转发到本机 5000，需要开放 80/443 并处理证书；Tunnel 则是 VPS 主动连上 Cloudflare，公网请求先到 Cloudflare，再通过这条隧道送到 VPS，不需要开放公网端口，也不用自己管证书。最后选了 Cloudflare Tunnel：</p>
+<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">flowchart</span> <span class="pl-c1">LR</span>
+    <span class="pl-ent">A</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>cf-bed 上传图片<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span> <span class="pl-ent">B</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>https://nsfw.example.com<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">B</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">C</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>Cloudflare<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">C</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">Tunnel</span><span class="pl-k">|</span> <span class="pl-ent">D</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>cloudflared<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">D</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">E</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>http://127.0.0.1:5000<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">E</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">F</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>nsfw-api 容器<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">F</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">返回 score</span><span class="pl-k">|</span> <span class="pl-ent">A</span></pre></div>
+<h2>2. 安装 Docker</h2>
+<p>VPS 是 Ubuntu 24.04、x86_64，还没有装 Docker，用 Docker 官方 apt 源安装。先装依赖并添加 Docker 的 GPG key：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt update
+<span class="pl-c"><span class="pl-c">#</span> 安装ca证书包, 一般vps上就有</span>
+sudo apt install -y ca-certificates curl
+<span class="pl-c"><span class="pl-c">#</span> 添加 Docker 的 GPG key, 并授予权限</span>
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc</pre></div>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p><code class="notranslate">chmod a+r</code> 里的 <code class="notranslate">a+r</code> 是权限的符号写法：<code class="notranslate">a</code> 表示所有人（all），<code class="notranslate">+</code> 表示增加权限，<code class="notranslate">r</code> 表示可读，合起来就是“让所有人都能读这个文件”。对应的对象还有 <code class="notranslate">u</code>（属主）、<code class="notranslate">g</code>（组）、<code class="notranslate">o</code>（其他人），把 <code class="notranslate">+</code> 换成 <code class="notranslate">-</code> 就是去掉权限。</p>
+</div>
+<p>然后创建并编辑 <code class="notranslate">/etc/apt/sources.list.d/docker.list</code>，比如用 <code class="notranslate">sudo nano /etc/apt/sources.list.d/docker.list</code>，把下面这一行写进去（新文件直接写在第一行，已有内容就追加到末尾），保存退出：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable
+</code></pre>
+<p>这里的 <code class="notranslate">noble</code> 是 Ubuntu 24.04 的版本代号。</p>
+<p>写好软件源后更新并安装docker：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</pre></div>
+<p>这几个包分别是：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>包名</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">docker-ce</code></td>
+<td>Docker 引擎本体，负责运行容器</td>
+</tr>
+<tr>
+<td><code class="notranslate">docker-ce-cli</code></td>
+<td><code class="notranslate">docker</code> 命令行工具</td>
+</tr>
+<tr>
+<td><code class="notranslate">containerd.io</code></td>
+<td>底层容器运行时，Docker 依赖它</td>
+</tr>
+<tr>
+<td><code class="notranslate">docker-buildx-plugin</code></td>
+<td>构建镜像用的 Buildx 插件</td>
+</tr>
+<tr>
+<td><code class="notranslate">docker-compose-plugin</code></td>
+<td>提供 <code class="notranslate">docker compose</code> 命令</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>装完确认版本和服务状态：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker --version
+sudo docker compose version
+sudo systemctl is-active docker</pre></div>
+<h2>3. 启动 nsfw-api 容器</h2>
+<p>按 cf-bed 文档运行镜像，并加上容器名、只监听本机和自动重启：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo docker run -d \
+  --name nsfw-api \
+  -p 127.0.0.1:5000:5000/tcp \
+  --env PORT=5000 \
+  --restart=always \
+  --cap-drop ALL \
+  --security-opt no-new-privileges:true \
+  eugencepoi/nsfw_api:latest</pre></div>
+<ul>
+<li><code class="notranslate">-p 127.0.0.1:5000:5000/tcp</code>：只映射到本机回环地址，不直接暴露到公网</li>
+<li><code class="notranslate">--restart=always</code>：异常退出或服务器重启后自动拉起</li>
+<li><code class="notranslate">--cap-drop ALL</code>、<code class="notranslate">--security-opt no-new-privileges:true</code>：去掉容器内进程额外的系统权限、禁止进程提权；这两个是部署时 AI 顺手加的额外保险，不是运行必需，不加也能正常跑</li>
+</ul>
+<p>启动后先在本机验证：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo docker ps
+sudo ss -lntp
+
+curl -sS <span class="pl-s"><span class="pl-pds">"</span>http://127.0.0.1:5000/?url=https%3A%2F%2Fwww.google.com%2Fimages%2Fbranding%2Fgooglelogo%2F2x%2Fgooglelogo_color_272x92dp.png<span class="pl-pds">"</span></span></pre></div>
+<p>返回：</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{<span class="pl-ent">"score"</span>:<span class="pl-c1">0.00016061133646871895</span>,<span class="pl-ent">"url"</span>:<span class="pl-s"><span class="pl-pds">"</span>https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png<span class="pl-pds">"</span></span>}</pre></div>
+<p>容器内存占用大约 300MiB，VPS 是 2G 内存，另外有 1G swap，跑起来压力不大。</p>
+<h2>4. 用 Cloudflare Tunnel 暴露 HTTPS</h2>
+<p>在 Cloudflare 控制台页面操作：进入 <strong>联网 → 创建隧道</strong>，先设定隧道名称，下一步会显示隧道 ID。环境选 <strong>Debian</strong>，架构选 <strong>64 位</strong>，页面会给三条命令，官方说明第 2、3 条选一种执行即可。我选的是第二条，把它复制到 VPS 上粘贴执行：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 第一条：添加 Cloudflare 软件源并安装 cloudflared</span>
+<span class="pl-c"><span class="pl-c">#</span> ======</span>
+<span class="pl-c"><span class="pl-c">#</span> Add cloudflare gpg key</span>
+sudo mkdir -p --mode=0755 /usr/share/keyrings
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg <span class="pl-k">|</span> sudo tee /usr/share/keyrings/cloudflare-main.gpg <span class="pl-k">&gt;</span>/dev/null
+<span class="pl-c"><span class="pl-c">#</span> Add this repo to your apt repositories</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main<span class="pl-pds">'</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/cloudflared.list
+<span class="pl-c"><span class="pl-c">#</span> install cloudflared</span>
+sudo apt-get update <span class="pl-k">&amp;&amp;</span> sudo apt-get install cloudflared
+<span class="pl-c"><span class="pl-c">#</span> ======</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 第二条：注册成系统服务</span>
+sudo cloudflared service install <span class="pl-k">&lt;</span>你的 Token<span class="pl-k">&gt;</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 第三条：前台临时运行</span>
+cloudflared tunnel run --token <span class="pl-k">&lt;</span>你的 Token<span class="pl-k">&gt;</span></pre></div>
+<p>回到 Cloudflare 控制台，给隧道添加一条路由：</p>
+<ul>
+<li>子域名：<code class="notranslate">nsfw</code></li>
+<li>域名：<code class="notranslate">example.com</code></li>
+<li>服务类型：<code class="notranslate">HTTP</code></li>
+<li>服务地址：<code class="notranslate">http://127.0.0.1:5000</code></li>
+</ul>
+<p>保存后，可以用公网地址再测一次：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -sS <span class="pl-s"><span class="pl-pds">"</span>https://nsfw.example.com/?url=https%3A%2F%2Fwww.google.com%2Fimages%2Fbranding%2Fgooglelogo%2F2x%2Fgooglelogo_color_272x92dp.png<span class="pl-pds">"</span></span></pre></div>
+<p>返回同样的 <code class="notranslate">score</code> 就说明公网 HTTPS 入口也通了。隧道创建, 服务器连接这段时间可能得多等一会。</p>
+<h2>5. 接入 cf-bed</h2>
+<p>在 cf-bed 管理后台进入 <strong>系统设置 → 安全设置 → 上传管理 → 图像审查</strong>：</p>
+<ul>
+<li>开启图像审查</li>
+<li>审查服务选择 <code class="notranslate">nsfwjs</code></li>
+<li>API 路径填写 <code class="notranslate">https://nsfw.example.com</code></li>
+<li>保存</li>
+</ul>
+<p>然后上传图片测试。注意图像审查只对非分块上传生效，历史图片不会重新审查。</p>
+<p>实测结果：</p>
+<ul>
+<li>普通图片：<code class="notranslate">正常 everyone</code></li>
+<li>违规测试图片：<code class="notranslate">已屏蔽（审查不通过）adult</code></li>
+<li>开启审查之前上传的旧图片标签：<code class="notranslate">None</code></li>
+</ul>
+<p>违规图片仍然能上传成功，在管理后台也能看到，但公开访问链接会返回屏蔽页或 404 类页面，拿不到原图。这是 cf-bed 的默认逻辑：<code class="notranslate">adult</code> 标签且不在白名单时禁止公开访问，文件本身没有删除。</p>
+<p>cf-bed 里的判定规则是：</p>
+<ul>
+<li><code class="notranslate">score &gt;= 0.9</code> → <code class="notranslate">adult</code></li>
+<li><code class="notranslate">score &gt;= 0.7</code> → <code class="notranslate">teen</code></li>
+<li>其他 → <code class="notranslate">everyone</code></li>
+<li>请求失败或超时 → <code class="notranslate">None</code>，上传仍会成功</li>
+</ul>
+<p>所以以前看到 <code class="notranslate">None</code> 不代表审查通过，功能没开或者调用失败都会是 <code class="notranslate">None</code>。</p>
+<h2>6. 一些注意点</h2>
+<ul>
+<li>这个镜像底层用的是 <code class="notranslate">open_nsfw</code>（Caffe / Python 2），不是 TensorFlow.js 的 nsfwjs (后续有空研究一下这个)，镜像比较老</li>
+<li>接口没有鉴权，而且会让 VPS 去下载传入 <code class="notranslate">url</code> 对应的图片；公开到公网后，知道地址的人都能调用，也可能被用来让服务器访问别的网址。不过就自己用用, 到也不用搞那么复杂</li>
+<li>图片审查只适用于非分块上传；需要阻断时依赖 cf-bed 的 <code class="notranslate">adult</code> 标签逻辑</li>
+</ul>
+<p>整体流程还算简单, 让AI操作估计一会儿的事儿, 主要是没用过Cloudflare Tunnel这种方式, 正好记录一下。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="http://blog.pianone.dpdns.org">Pianone Blog</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/01/2024"!=""){
+    var startSite=new Date("07/01/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","Nliuco/Nliuco.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+<script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script><script src='https://assets.pianone.dpdns.org/file/js/pianone-i18n-v3.js'></script>
+
+</html>
