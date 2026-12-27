@@ -96,7 +96,10 @@ curl -sS "http://127.0.0.1:5000/?url=https%3A%2F%2Fwww.google.com%2Fimages%2Fbra
 返回：
 
 ```json
-{"score":0.00016061133646871895,"url":"https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"}
+{
+  "score": 0.00016061133646871895,
+  "url": "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+}
 ```
 
 容器内存占用大约 300MiB，VPS 是 2G 内存，另外有 1G swap，跑起来压力不大。

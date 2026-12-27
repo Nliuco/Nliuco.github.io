@@ -169,7 +169,10 @@ sudo ss -lntp
 
 curl -sS <span class="pl-s"><span class="pl-pds">"</span>http://127.0.0.1:5000/?url=https%3A%2F%2Fwww.google.com%2Fimages%2Fbranding%2Fgooglelogo%2F2x%2Fgooglelogo_color_272x92dp.png<span class="pl-pds">"</span></span></pre></div>
 <p>返回：</p>
-<div class="highlight highlight-source-json"><pre class="notranslate">{<span class="pl-ent">"score"</span>:<span class="pl-c1">0.00016061133646871895</span>,<span class="pl-ent">"url"</span>:<span class="pl-s"><span class="pl-pds">"</span>https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png<span class="pl-pds">"</span></span>}</pre></div>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"score"</span>: <span class="pl-c1">0.00016061133646871895</span>,
+  <span class="pl-ent">"url"</span>: <span class="pl-s"><span class="pl-pds">"</span>https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png<span class="pl-pds">"</span></span>
+}</pre></div>
 <p>容器内存占用大约 300MiB，VPS 是 2G 内存，另外有 1G swap，跑起来压力不大。</p>
 <h2>4. 用 Cloudflare Tunnel 暴露 HTTPS</h2>
 <p>在 Cloudflare 控制台页面操作：进入 <strong>联网 → 创建隧道</strong>，先设定隧道名称，下一步会显示隧道 ID。环境选 <strong>Debian</strong>，架构选 <strong>64 位</strong>，页面会给三条命令，官方说明第 2、3 条选一种执行即可。我选的是第二条，把它复制到 VPS 上粘贴执行：</p>
